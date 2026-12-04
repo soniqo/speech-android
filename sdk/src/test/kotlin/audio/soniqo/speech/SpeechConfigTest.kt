@@ -8,6 +8,24 @@ import org.junit.Test
 class SpeechConfigTest {
 
     @Test
+    fun `EOU option preserves existing positional config arguments`() {
+        val config = SpeechConfig(
+            "/models", false, SttModel.PARAKEET_EOU, SttBackend.ONNX,
+            TtsModel.KOKORO_SHORT_TURN, PipelineMode.TRANSCRIBE_ONLY, "auto",
+            false, ModelPrecision.INT8, true, 0.2f, emptyList(), 4,
+            0.9f, true, 0.7f, 3f,
+        )
+
+        assertEquals(0.9f, config.endOfSpeechSilenceSec, 0f)
+        assertEquals(true, config.enableSmartTurn)
+        assertEquals(0.7f, config.turnCompletionThreshold, 0f)
+        assertEquals(3f, config.turnCompletionMaxSilenceSec, 0f)
+        assertEquals(false, config.continueAfterEou)
+        // Existing destructuring positions keep their original meaning, too.
+        assertEquals(0.9f, config.component14(), 0f)
+    }
+
+    @Test
     fun `end-of-speech silence defaults to snappy command value`() {
         assertEquals(0.5f, SpeechConfig().endOfSpeechSilenceSec, 0f)
     }
