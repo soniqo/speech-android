@@ -150,6 +150,14 @@ data class SpeechConfig(
     /** Maximum silence after Smart Turn vetoes an endpoint. Measured from the
      *  start of the pause; `0` disables the silence cap. */
     val turnCompletionMaxSilenceSec: Float = 2.0f,
+
+    /** Keep the Parakeet-EOU streaming STT decoding after it emits `<EOU>`.
+     *  The model also emits `<EOU>` at sentence boundaries inside one
+     *  utterance ("Stop. Never mind."), and by default decoding stops at the
+     *  first one, so the rest of the utterance is missing from the
+     *  transcript. Turn this on when VAD silence or Smart Turn ends the turn.
+     *  Ignored by other STT models. */
+    val continueAfterEou: Boolean = false,
 )
 
 internal fun SpeechConfig.requireValidConfiguration() {

@@ -30,6 +30,7 @@ internal object NativeBridge {
         partialTranscriptionInterval: Float,
         endOfSpeechSilenceSec: Float,  // seconds of silence ending an utterance
         beamSize: Int,                 // Parakeet-EOU RNN-T beam width; <=1 = greedy
+        continueAfterEou: Boolean,     // Parakeet-EOU: keep decoding after <EOU>
         enableSmartTurn: Boolean,      // attach Smart Turn v3.2 after VAD pauses
         turnCompletionThreshold: Float,
         turnCompletionMaxSilenceSec: Float,
