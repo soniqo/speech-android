@@ -55,6 +55,9 @@ jobs:
             litert
           key: native-deps-${{ runner.os }}-${{ hashFiles('setup.sh') }}
 
+      - name: Test setup cache upgrades
+        run: python3 -m unittest discover -s tests -p test_setup.py
+
       - name: Run setup
         run: ./setup.sh
 
@@ -106,6 +109,22 @@ jobs:
           assert_kept_member "$thinking" getEnableThinking
           assert_kept_member "$thinking" getThinkingTokenBudget
 
+      # Linking does not catch LiteRT C ABI changes that retain the same symbol
+      # names. Load tiny bundled graphs through the actual packaged runtime.
+      - name: Enable KVM
+        run: sudo chmod 666 /dev/kvm
+
+      - name: LiteRT runtime smoke test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          cores: 2
+          ram-size: 2048M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: ./gradlew :sdk:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=audio.soniqo.speech.LiteRtRuntimeTest -Pandroid.injected.build.abi=x86_64 --max-workers=2
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -113,6 +132,7 @@ jobs:
           name: test-reports
           path: |
             sdk/build/reports/tests/
+            sdk/build/reports/androidTests/
             app/build/reports/tests/
           retention-days: 7
 

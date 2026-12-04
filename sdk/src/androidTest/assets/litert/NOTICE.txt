@@ -1,0 +1,5 @@
+simple_add_op.tflite is a test fixture from google-ai-edge/LiteRT:
+https://github.com/google-ai-edge/LiteRT/blob/6dddbb80fb149188692266ce8a9dc20b57a86e24/litert/test/testdata/simple_add_op.tflite
+
+Copyright Google LLC. Licensed under the Apache License, Version 2.0.
+See the repository's LICENSE file for the license text.
