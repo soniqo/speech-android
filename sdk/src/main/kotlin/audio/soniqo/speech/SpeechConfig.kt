@@ -131,6 +131,14 @@ data class SpeechConfig(
      *  STT models. */
     val beamSize: Int = 0,
 
+    /** Keep the Parakeet-EOU streaming STT decoding after it emits `<EOU>`.
+     *  The model also emits `<EOU>` at sentence boundaries inside one
+     *  utterance ("Stop. Never mind."), and by default decoding stops at the
+     *  first one, so the rest of the utterance is missing from the
+     *  transcript. Turn this on when VAD silence or Smart Turn ends the turn.
+     *  Ignored by other STT models. */
+    val continueAfterEou: Boolean = false,
+
     /** Seconds of detected silence that end an utterance. The 0.5 s default
      *  favors snappy short commands; raise it (0.8–1.2 s) when users pause
      *  mid-utterance — dictating digit sequences, thinking through a

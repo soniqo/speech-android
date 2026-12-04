@@ -443,7 +443,7 @@ Java_audio_soniqo_speech_NativeBridge_nativeCreate(
     jobjectArray languageHints,
     jobject callback,
     jboolean emitPartialTranscriptions, jfloat partialTranscriptionInterval,
-    jfloat endOfSpeechSilenceSec, jint beamSize,
+    jfloat endOfSpeechSilenceSec, jint beamSize, jboolean continueAfterEou,
     jboolean enableSmartTurn, jfloat turnCompletionThreshold,
     jfloat turnCompletionMaxSilenceSec, jboolean enableEnhancer)
 {
@@ -549,6 +549,9 @@ Java_audio_soniqo_speech_NativeBridge_nativeCreate(
             // The wrapper self-configures the rest from config.json.
             speech_core::OnnxNemotronStreamingStt::Config eou_cfg;
             eou_cfg.beam_size = beamSize;
+            // <EOU> also marks sentence boundaries inside an utterance; with
+            // VAD or Smart Turn ending turns, keep decoding through them.
+            eou_cfg.continue_after_eou = continueAfterEou == JNI_TRUE;
             auto m = std::make_unique<speech_core::OnnxNemotronStreamingStt>(
                 dir + "/parakeet-eou-encoder.onnx",
                 dir + "/parakeet-eou-decoder.onnx",

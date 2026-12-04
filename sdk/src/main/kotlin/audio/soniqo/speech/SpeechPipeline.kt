@@ -171,6 +171,7 @@ internal class SpeechPipelineImpl(config: SpeechConfig) : SpeechPipeline {
         config.partialTranscriptionInterval,
         config.endOfSpeechSilenceSec,
         config.beamSize,
+        config.continueAfterEou,
         config.enableSmartTurn,
         config.turnCompletionThreshold,
         config.turnCompletionMaxSilenceSec,
