@@ -334,6 +334,7 @@ adb shell settings put secure voice_recognition_service \
     android:exported="true">
     <intent-filter>
         <action android:name="android.intent.action.TTS_SERVICE" />
+        <category android:name="android.intent.category.DEFAULT" />
     </intent-filter>
     <meta-data
         android:name="android.speech.tts"
