@@ -345,6 +345,7 @@ Um die Engine aus einer anderen App bereitzustellen, deklariere den Dienst:
     android:exported="true">
     <intent-filter>
         <action android:name="android.intent.action.TTS_SERVICE" />
+        <category android:name="android.intent.category.DEFAULT" />
     </intent-filter>
     <meta-data
         android:name="android.speech.tts"

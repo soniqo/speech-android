@@ -18,8 +18,9 @@ import java.util.Locale
 /**
  * Android framework TextToSpeech engine backed by the on-device Kokoro model.
  *
- * Apps expose this service from their manifest with
- * `android.intent.action.TTS_SERVICE` and `android.speech.tts` metadata.
+ * Register the `android.intent.action.TTS_SERVICE` action with the
+ * `android.intent.category.DEFAULT` category and `android.speech.tts` metadata.
+ * Android uses a default-only lookup when listing engines.
  *
  * Two voices are offered: English (`en-US`, the multilingual Kokoro bundle)
  * and German (`de-DE`, the [GERMAN_PACK] single-voice bundle). Each language
